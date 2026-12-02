@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
+import { EASE_EXECUTIVE, sectionHeaderReveal } from "./MotionPrimitives";
 import { useToast } from "./ToastProvider";
 
 interface FormState {
@@ -113,7 +114,13 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <motion.div
+          variants={sectionHeaderReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="max-w-2xl"
+        >
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#3B82F6]">
             07 / Contact
           </span>
@@ -124,15 +131,15 @@ export function ContactSection() {
             Open to Software Engineer, Full-Stack Developer, and AI Engineering
             internships or full-time opportunities.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           {/* Left Column: Direct Contact Details */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.45, ease: EASE_EXECUTIVE }}
             className="space-y-4 lg:col-span-5"
           >
             {/* Email Card */}

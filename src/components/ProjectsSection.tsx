@@ -10,6 +10,11 @@ import {
   ProjectCategory,
 } from "@/data/portfolio";
 import { GitHubIcon } from "./BrandIcons";
+import {
+  EASE_EXECUTIVE,
+  SpotlightCard,
+  sectionHeaderReveal,
+} from "./MotionPrimitives";
 import { ProjectArchitectureModal } from "./ProjectArchitectureModal";
 
 export function ProjectsSection() {
@@ -24,7 +29,13 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="border-b border-white/[0.06] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <motion.div
+          variants={sectionHeaderReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+        >
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#3B82F6]">
               03 / Featured Engineering Work
@@ -69,91 +80,100 @@ export function ProjectsSection() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Project Cards Grid */}
-        <motion.div
-          layout
-          className="mt-12 grid gap-6 lg:grid-cols-2"
-        >
+        <motion.div layout className="mt-12 grid gap-6 lg:grid-cols-2">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, idx) => (
               <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                initial={{ opacity: 0, y: 20, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="surface-card group flex flex-col justify-between rounded-2xl p-6 sm:p-7 transition-all duration-200 hover:border-[#3B82F6]/40"
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{
+                  duration: 0.35,
+                  delay: idx * 0.06,
+                  ease: EASE_EXECUTIVE,
+                }}
+                className="flex"
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#60A5FA]">
-                      {project.badge}
-                    </span>
-                    <span className="rounded-md border border-white/[0.08] bg-[#0B0F19] px-2.5 py-1 font-mono text-[11px] text-slate-400">
-                      {project.category}
-                    </span>
-                  </div>
+                <SpotlightCard className="flex w-full flex-col justify-between rounded-2xl p-6 sm:p-7">
+                  <div className="flex h-full flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#60A5FA]">
+                          {project.badge}
+                        </span>
+                        <span className="rounded-md border border-white/[0.08] bg-[#0B0F19] px-2.5 py-1 font-mono text-[11px] text-slate-400">
+                          {project.category}
+                        </span>
+                      </div>
 
-                  <h3 className="mt-4 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                    {project.title}
-                  </h3>
+                      <h3 className="mt-4 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                        {project.title}
+                      </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    {project.summary}
-                  </p>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                        {project.summary}
+                      </p>
 
-                  {/* Tech Tags */}
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-white/[0.08] bg-[#0B0F19] px-2.5 py-1 font-mono text-xs text-slate-200"
+                      {/* Tech Tags */}
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md border border-white/[0.08] bg-[#0B0F19] px-2.5 py-1 font-mono text-xs text-slate-200"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Key Engineering Bullets */}
+                      <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                        {project.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300"
+                          >
+                            <Check className="mt-1 h-4 w-4 shrink-0 text-[#10B981]" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Card Actions */}
+                    <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/[0.06] pt-5">
+                      <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        type="button"
+                        onClick={() => setActiveProject(project)}
+                        aria-label={`View Architecture Details for ${project.title}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-[#3B82F6]/20 transition-all hover:brightness-110"
                       >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                        <Layers3 className="h-4 w-4" />
+                        View Architecture
+                      </motion.button>
 
-                  {/* Key Engineering Bullets */}
-                  <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
-                    {project.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300"
+                      <motion.a
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#0B0F19] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-white/25 hover:text-white"
                       >
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#10B981]" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Card Actions */}
-                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/[0.06] pt-5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    aria-label={`View Architecture Details for ${project.title}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-[#3B82F6]/20 transition-all hover:brightness-110 active:scale-[0.98]"
-                  >
-                    <Layers3 className="h-4 w-4" />
-                    View Architecture
-                  </button>
-
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#0B0F19] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-white/25 hover:text-white"
-                  >
-                    <GitHubIcon className="h-4 w-4" />
-                    GitHub Code
-                    <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
-                  </a>
-                </div>
+                        <GitHubIcon className="h-4 w-4" />
+                        GitHub Code
+                        <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+                      </motion.a>
+                    </div>
+                  </div>
+                </SpotlightCard>
               </motion.article>
             ))}
           </AnimatePresence>

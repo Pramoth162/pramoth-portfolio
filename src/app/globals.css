@@ -38,6 +38,28 @@ body {
 .surface-card {
   background-color: #111827;
   border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 20px 45px -20px rgba(59, 130, 246, 0.22);
+}
+
+/* Animated gradient sheen for accent borders & highlights */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 7s ease-in-out infinite;
 }
 
 /* Custom sleek scrollbar */

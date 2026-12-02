@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { MotionConfig } from "framer-motion";
 import { ToastProvider } from "./ToastProvider";
+import { AmbientBackdrop, ScrollProgressBar } from "./MotionPrimitives";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
@@ -15,21 +17,25 @@ import { Footer } from "./Footer";
 
 export function PortfolioClient() {
   return (
-    <ToastProvider>
-      <div className="bg-architectural-grid min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1">
-          <HeroSection />
-          <AboutSection />
-          <SkillsSection />
-          <ProjectsSection />
-          <DsaSection />
-          <AchievementsSection />
-          <EducationSection />
-          <ContactSection />
-        </main>
-        <Footer />
-      </div>
-    </ToastProvider>
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <div className="bg-architectural-grid relative min-h-screen flex flex-col">
+          <ScrollProgressBar />
+          <AmbientBackdrop />
+          <Navbar />
+          <main className="flex-1">
+            <HeroSection />
+            <AboutSection />
+            <SkillsSection />
+            <ProjectsSection />
+            <DsaSection />
+            <AchievementsSection />
+            <EducationSection />
+            <ContactSection />
+          </main>
+          <Footer />
+        </div>
+      </ToastProvider>
+    </MotionConfig>
   );
 }
