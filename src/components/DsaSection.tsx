@@ -8,8 +8,10 @@ import {
   Braces,
   CheckCircle2,
   Code2,
+  Compass,
   Cpu,
   Layers,
+  Target,
 } from "lucide-react";
 import {
   DSA_CORE_STRUCTURES,
@@ -25,6 +27,11 @@ import {
 
 type EngineeringTrack = "cpp-dsa" | "java-oop";
 
+interface ContextBlock {
+  label: string;
+  description: string;
+}
+
 const TRACK_CONTENT: Record<
   EngineeringTrack,
   {
@@ -32,9 +39,9 @@ const TRACK_CONTENT: Record<
     priorityBadge: string;
     title: string;
     summary: string;
-    filename: string;
-    complexityBadge: string;
-    codeSnippet: string;
+    contextHeader: string;
+    contextBadge: string;
+    contextBlocks: ContextBlock[];
     highlights: string[];
   }
 > = {
@@ -44,23 +51,25 @@ const TRACK_CONTENT: Record<
     title: "Software Engineering & Algorithmic Problem Solving (C++)",
     summary:
       "C++17 / STL is my first preference for algorithmic problem solving, competitive programming, and latency-sensitive system logic—prioritizing optimal time/space complexity before moving to application layers.",
-    filename: "engineering_priority_01.cpp",
-    complexityBadge: "O(n log n) · 1st Pref",
-    codeSnippet: `// 1st Preference: Software Engineering — C++ DSA
-// Optimal STL structures, deterministic memory & complexity bounds
-#include <bits/stdc++.h>
-using namespace std;
-
-struct SoftwareEngineerFocus {
-  string primaryTrack = "C++17 / STL · DSA (1st Preference)";
-  string nextTrack    = "Java OOP & Backend (After C++ DSA)";
-  vector<string> structures = {
-    "Arrays", "Hashing", "Binary Trees", "BSTs", "Stacks & Queues"
-  };
-  vector<string> paradigms = {
-    "Dynamic Programming", "Greedy", "Recursion", "Two-Pointers"
-  };
-};`,
+    contextHeader: "1st Preference Context · C++ DSA",
+    contextBadge: "Priority 01",
+    contextBlocks: [
+      {
+        label: "Why C++ DSA Comes First",
+        description:
+          "Strong software engineering starts with choosing the right data structure and bounding worst-case runtime and memory before writing application code.",
+      },
+      {
+        label: "Problem-Solving Methodology",
+        description:
+          "Consistent daily practice translating brute-force logic into optimal O(n) or O(n log n) solutions using C++ STL containers, recursion trees, and DP states.",
+      },
+      {
+        label: "Engineering Impact",
+        description:
+          "Directly strengthens backend API efficiency, database query design, indexing choices, and clean edge-case handling across full-stack systems.",
+      },
+    ],
     highlights: [
       "First-choice language for Data Structures, Algorithms, and interview/contest rigor.",
       "Deep mastery of STL containers, pointer/reference safety, and asymptotic analysis.",
@@ -72,21 +81,25 @@ struct SoftwareEngineerFocus {
     title: "Object-Oriented Design & Enterprise Core (Java)",
     summary:
       "After C++ DSA foundations, Java serves as my second engineering language for clean Object-Oriented Programming (OOP), modular class hierarchies, Collections Framework, and maintainable backend logic.",
-    filename: "engineering_priority_02.java",
-    complexityBadge: "OOP · After C++",
-    codeSnippet: `// 2nd Preference (After C++ DSA): Java OOP & Systems
-import java.util.List;
-
-public final class JavaEngineeringTrack {
-  private static final int PRIORITY_ORDER = 2; // After C++ DSA
-  private final List<String> strengths = List.of(
-    "Object-Oriented Design", "Java Collections", "DBMS Integration"
-  );
-
-  public String summary() {
-    return "Built on C++ DSA rigor -> applied to structured Java OOP.";
-  }
-}`,
+    contextHeader: "2nd Preference Context · Java OOP",
+    contextBadge: "Priority 02",
+    contextBlocks: [
+      {
+        label: "Role After C++ DSA",
+        description:
+          "Builds directly on C++ algorithmic rigor to structure large-scale, maintainable software systems using clear interfaces, encapsulation, and polymorphism.",
+      },
+      {
+        label: "Core Design & Tooling Focus",
+        description:
+          "Hands-on experience modeling object hierarchies, Collections workflows, exception-safe business logic, and DBMS-backed modules in Eclipse.",
+      },
+      {
+        label: "Engineering Impact",
+        description:
+          "Ensures production services stay modular, strongly typed, and easy to extend across multi-tier web and backend architectures.",
+      },
+    ],
     highlights: [
       "Follows C++ DSA as the secondary core language for OOP architecture and Java tooling (Eclipse).",
       "Applies SOLID principles, interfaces, and Collections patterns cleanly.",
@@ -284,7 +297,7 @@ export function DsaSection() {
                 </div>
               </div>
 
-              {/* Right Column: Anti-Gravity Floating Code Panel */}
+              {/* Right Column: Anti-Gravity Engineering Context Panel */}
               <div className="lg:col-span-5">
                 <AntiGravityFloat
                   floatDistance={5}
@@ -300,23 +313,42 @@ export function DsaSection() {
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={{ opacity: 0, x: -14, scale: 0.98 }}
                       transition={{ duration: 0.28, ease: EASE_EXECUTIVE }}
-                      className="rounded-2xl border border-[#FB7185]/25 bg-[#07070A]/95 p-5 shadow-2xl shadow-black/80 backdrop-blur-xl"
+                      className="rounded-2xl border border-[#FB7185]/25 bg-[#09080D]/95 p-5 shadow-2xl shadow-black/80 backdrop-blur-xl"
                     >
-                      <div className="flex items-center justify-between border-b border-[#FB7185]/20 pb-3">
+                      <div className="flex items-center justify-between border-b border-[#FB7185]/20 pb-3.5">
                         <div className="flex items-center gap-2">
-                          <Cpu className="h-4 w-4 text-[#FB7185]" />
+                          <Compass className="h-4 w-4 text-[#FB7185]" />
                           <span className="font-mono text-xs font-semibold text-[#F8F5F7]">
-                            {current.filename}
+                            {current.contextHeader}
                           </span>
                         </div>
-                        <span className="rounded-md border border-[#FB7185]/35 bg-[#DC2646]/15 px-2 py-0.5 font-mono text-[11px] font-medium text-[#FB7185]">
-                          {current.complexityBadge}
+                        <span className="rounded-md border border-[#FB7185]/35 bg-[#DC2646]/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#FB7185]">
+                          {current.contextBadge}
                         </span>
                       </div>
 
-                      <pre className="mt-4 overflow-x-auto font-mono text-xs leading-6 text-[#E5E0E4]/90">
-                        <code>{current.codeSnippet}</code>
-                      </pre>
+                      <div className="mt-4 space-y-3">
+                        {current.contextBlocks.map((block, bIdx) => (
+                          <div
+                            key={block.label}
+                            className="rounded-xl border border-white/[0.07] bg-[#141019]/80 p-3.5 transition-colors duration-300 hover:border-[#FB7185]/35"
+                          >
+                            <div className="flex items-center gap-2">
+                              {bIdx === 0 ? (
+                                <Target className="h-3.5 w-3.5 shrink-0 text-[#FB7185]" />
+                              ) : (
+                                <Cpu className="h-3.5 w-3.5 shrink-0 text-[#F43F5E]" />
+                              )}
+                              <h4 className="text-xs font-semibold tracking-wide text-[#F8F5F7]">
+                                {block.label}
+                              </h4>
+                            </div>
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#A89EA8]">
+                              {block.description}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </motion.div>
                   </AnimatePresence>
                 </AntiGravityFloat>
