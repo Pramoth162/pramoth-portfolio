@@ -3,6 +3,7 @@
 import React from "react";
 import { MotionConfig } from "framer-motion";
 import { ToastProvider } from "./ToastProvider";
+import { InteractiveCursor } from "./InteractiveCursor";
 import { AmbientBackdrop, ScrollProgressBar } from "./MotionPrimitives";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
@@ -20,6 +21,7 @@ export function PortfolioClient() {
     <MotionConfig reducedMotion="user">
       <ToastProvider>
         <div className="bg-architectural-grid relative min-h-screen flex flex-col">
+          <InteractiveCursor />
           <ScrollProgressBar />
           <AmbientBackdrop />
           <Navbar />

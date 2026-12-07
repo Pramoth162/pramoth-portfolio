@@ -13,7 +13,12 @@ import {
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
-import { EASE_EXECUTIVE, sectionHeaderReveal } from "./MotionPrimitives";
+import {
+  EASE_EXECUTIVE,
+  MagneticWrapper,
+  SpotlightCard,
+  sectionHeaderReveal,
+} from "./MotionPrimitives";
 import { useToast } from "./ToastProvider";
 
 interface FormState {
@@ -121,13 +126,13 @@ export function ContactSection() {
           viewport={{ once: true, amount: 0.2 }}
           className="max-w-2xl"
         >
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#D4B596]">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#FB7185]">
             07 / Contact
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#E8D1B5] sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#F8F5F7] sm:text-4xl">
             Let&apos;s build something impactful.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#C2AE99] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#A89EA8] sm:text-base">
             Open to Software Engineer, Full-Stack Developer, and AI Engineering
             internships or full-time opportunities.
           </p>
@@ -143,83 +148,93 @@ export function ContactSection() {
             className="space-y-4 lg:col-span-5"
           >
             {/* Email Card */}
-            <div className="surface-card flex items-center justify-between gap-4 rounded-2xl p-5">
-              <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4B596]/25 bg-[#081B38] text-[#D4B596]">
-                  <Mail className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-[#C2AE99]">Email</p>
-                  <p className="truncate font-mono text-sm text-[#F5F0EB]">
-                    {PROFILE.email}
-                  </p>
+            <SpotlightCard tilt={false} glass className="rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FB7185]/30 bg-[#0B090E] text-[#FB7185]">
+                    <Mail className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[#A89EA8]">Email</p>
+                    <p className="truncate font-mono text-sm text-[#F8F5F7]">
+                      {PROFILE.email}
+                    </p>
+                  </div>
                 </div>
+                <MagneticWrapper strength={0.22}>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("email", PROFILE.email)}
+                    aria-label="Copy email address"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#FB7185]/30 bg-[#09080D] px-3 py-2 text-xs font-medium text-[#F8F5F7] transition-all duration-300 hover:border-[#FB7185] hover:bg-[#DC2646] hover:text-white hover:shadow-[0_0_16px_rgba(220,38,70,0.4)]"
+                  >
+                    {copiedField === "email" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </MagneticWrapper>
               </div>
-              <button
-                type="button"
-                onClick={() => handleCopy("email", PROFILE.email)}
-                aria-label="Copy email address"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#D4B596]/30 bg-[#081B38] px-3 py-2 text-xs font-medium text-[#E8D1B5] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
-              >
-                {copiedField === "email" ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
+            </SpotlightCard>
 
             {/* Phone Card */}
-            <div className="surface-card flex items-center justify-between gap-4 rounded-2xl p-5">
-              <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4B596]/25 bg-[#081B38] text-[#D4B596]">
-                  <Phone className="h-5 w-5" />
+            <SpotlightCard tilt={false} glass className="rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FB7185]/30 bg-[#0B090E] text-[#FB7185]">
+                    <Phone className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[#A89EA8]">Phone</p>
+                    <p className="truncate font-mono text-sm text-[#F8F5F7]">
+                      {PROFILE.phone}
+                    </p>
+                  </div>
+                </div>
+                <MagneticWrapper strength={0.22}>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("phone", PROFILE.phone)}
+                    aria-label="Copy phone number"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#FB7185]/30 bg-[#09080D] px-3 py-2 text-xs font-medium text-[#F8F5F7] transition-all duration-300 hover:border-[#FB7185] hover:bg-[#DC2646] hover:text-white hover:shadow-[0_0_16px_rgba(220,38,70,0.4)]"
+                  >
+                    {copiedField === "phone" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </MagneticWrapper>
+              </div>
+            </SpotlightCard>
+
+            {/* Location Card */}
+            <SpotlightCard tilt={false} glass className="rounded-2xl p-5">
+              <div className="flex items-center gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FB7185]/30 bg-[#0B090E] text-[#FB7185]">
+                  <MapPin className="h-5 w-5" />
                 </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-[#C2AE99]">Phone</p>
-                  <p className="truncate font-mono text-sm text-[#F5F0EB]">
-                    {PROFILE.phone}
+                <div>
+                  <p className="text-xs font-medium text-[#A89EA8]">Location</p>
+                  <p className="text-sm font-medium text-[#F8F5F7]">
+                    {PROFILE.location}
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => handleCopy("phone", PROFILE.phone)}
-                aria-label="Copy phone number"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#D4B596]/30 bg-[#081B38] px-3 py-2 text-xs font-medium text-[#E8D1B5] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
-              >
-                {copiedField === "phone" ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Location Card */}
-            <div className="surface-card flex items-center gap-3.5 rounded-2xl p-5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4B596]/25 bg-[#081B38] text-[#D4B596]">
-                <MapPin className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-medium text-[#C2AE99]">Location</p>
-                <p className="text-sm font-medium text-[#F5F0EB]">
-                  {PROFILE.location}
-                </p>
-              </div>
-            </div>
+            </SpotlightCard>
 
             {/* GitHub & LinkedIn */}
             <div className="grid grid-cols-2 gap-3 pt-1">
@@ -227,7 +242,7 @@ export function ContactSection() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="surface-card flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-[#F5F0EB] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
+                className="surface-card flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-[#F8F5F7] transition-all duration-300 hover:border-[#FB7185] hover:bg-[#DC2646] hover:text-white hover:shadow-[0_0_20px_rgba(220,38,70,0.4)]"
               >
                 <GitHubIcon className="h-4 w-4" />
                 GitHub
@@ -236,7 +251,7 @@ export function ContactSection() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="surface-card flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-[#F5F0EB] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
+                className="surface-card flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-[#F8F5F7] transition-all duration-300 hover:border-[#FB7185] hover:bg-[#DC2646] hover:text-white hover:shadow-[0_0_20px_rgba(220,38,70,0.4)]"
               >
                 <LinkedInIcon className="h-4 w-4" />
                 LinkedIn
@@ -250,14 +265,14 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35, delay: 0.08 }}
-            className="surface-card rounded-2xl p-6 sm:p-8 lg:col-span-7"
+            className="surface-card surface-card-glass rounded-2xl p-6 sm:p-8 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#D4B596]"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#FB7185]"
                   >
                     Name
                   </label>
@@ -268,17 +283,17 @@ export function ContactSection() {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="mt-2 w-full rounded-xl border border-[#D4B596]/25 bg-[#040F21]/90 px-4 py-3 text-sm text-[#F5F0EB] placeholder-[#C2AE99]/60 outline-none transition-colors duration-300 focus:border-[#C5A059]"
+                    className="mt-2 w-full rounded-xl border border-[#FB7185]/20 bg-[#07070A]/90 px-4 py-3 text-sm text-[#F8F5F7] placeholder-[#A89EA8]/60 outline-none transition-colors duration-300 focus:border-[#FB7185]"
                   />
                   {errors.name ? (
-                    <p className="mt-1.5 text-xs text-amber-300">{errors.name}</p>
+                    <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
                   ) : null}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#D4B596]"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#FB7185]"
                   >
                     Email
                   </label>
@@ -289,10 +304,10 @@ export function ContactSection() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="you@company.com"
-                    className="mt-2 w-full rounded-xl border border-[#D4B596]/25 bg-[#040F21]/90 px-4 py-3 text-sm text-[#F5F0EB] placeholder-[#C2AE99]/60 outline-none transition-colors duration-300 focus:border-[#C5A059]"
+                    className="mt-2 w-full rounded-xl border border-[#FB7185]/20 bg-[#07070A]/90 px-4 py-3 text-sm text-[#F8F5F7] placeholder-[#A89EA8]/60 outline-none transition-colors duration-300 focus:border-[#FB7185]"
                   />
                   {errors.email ? (
-                    <p className="mt-1.5 text-xs text-amber-300">{errors.email}</p>
+                    <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
                   ) : null}
                 </div>
               </div>
@@ -300,7 +315,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#D4B596]"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[#FB7185]"
                 >
                   Subject
                 </label>
@@ -311,17 +326,17 @@ export function ContactSection() {
                   value={form.subject}
                   onChange={handleChange}
                   placeholder="Software Engineer Role / Project Collaboration"
-                  className="mt-2 w-full rounded-xl border border-[#D4B596]/25 bg-[#040F21]/90 px-4 py-3 text-sm text-[#F5F0EB] placeholder-[#C2AE99]/60 outline-none transition-colors duration-300 focus:border-[#C5A059]"
+                  className="mt-2 w-full rounded-xl border border-[#FB7185]/20 bg-[#07070A]/90 px-4 py-3 text-sm text-[#F8F5F7] placeholder-[#A89EA8]/60 outline-none transition-colors duration-300 focus:border-[#FB7185]"
                 />
                 {errors.subject ? (
-                  <p className="mt-1.5 text-xs text-amber-300">{errors.subject}</p>
+                  <p className="mt-1.5 text-xs text-rose-400">{errors.subject}</p>
                 ) : null}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#D4B596]"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[#FB7185]"
                 >
                   Message
                 </label>
@@ -332,31 +347,33 @@ export function ContactSection() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Share role details, engineering challenges, or project timelines..."
-                  className="mt-2 w-full resize-none rounded-xl border border-[#D4B596]/25 bg-[#040F21]/90 px-4 py-3 text-sm text-[#F5F0EB] placeholder-[#C2AE99]/60 outline-none transition-colors duration-300 focus:border-[#C5A059]"
+                  className="mt-2 w-full resize-none rounded-xl border border-[#FB7185]/20 bg-[#07070A]/90 px-4 py-3 text-sm text-[#F8F5F7] placeholder-[#A89EA8]/60 outline-none transition-colors duration-300 focus:border-[#FB7185]"
                 />
                 {errors.message ? (
-                  <p className="mt-1.5 text-xs text-amber-300">{errors.message}</p>
+                  <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
                 ) : null}
               </div>
 
               <div className="flex items-center justify-end">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C5A059] bg-[#C5A059] px-6 py-3 text-sm font-semibold text-[#040F21] shadow-lg shadow-[#040F21]/40 transition-colors duration-300 hover:border-[#E8D1B5] hover:bg-[#E8D1B5] hover:text-[#040F21] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4" />
-                      Send Message
-                    </>
-                  )}
-                </button>
+                <MagneticWrapper strength={0.25}>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#FB7185]/50 bg-gradient-to-r from-[#DC2646] to-[#9F1239] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#9F1239]/40 transition-all duration-300 hover:border-[#FB7185] hover:shadow-[0_0_28px_rgba(220,38,70,0.55)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" />
+                        Send Message
+                      </>
+                    )}
+                  </button>
+                </MagneticWrapper>
               </div>
             </form>
           </motion.div>
