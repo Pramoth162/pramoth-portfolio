@@ -60,7 +60,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed left-0 right-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#10B981]"
+      className="fixed left-0 right-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#C5A059] via-[#E8D1B5] to-[#D4B596]"
     />
   );
 }
@@ -81,7 +81,7 @@ export function AmbientBackdrop() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -left-32 top-24 h-[420px] w-[420px] rounded-full bg-[#3B82F6]/[0.06] blur-[110px]"
+        className="absolute -left-32 top-24 h-[440px] w-[440px] rounded-full bg-[#0D254C]/65 blur-[110px]"
       />
       <motion.div
         animate={{
@@ -93,7 +93,7 @@ export function AmbientBackdrop() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -right-32 top-[45%] h-[460px] w-[460px] rounded-full bg-[#6366F1]/[0.06] blur-[120px]"
+        className="absolute -right-32 top-[45%] h-[460px] w-[460px] rounded-full bg-[#C5A059]/[0.08] blur-[125px]"
       />
     </div>
   );
@@ -103,12 +103,14 @@ interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
   spotlightColor?: string;
+  glass?: boolean;
 }
 
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(59, 130, 246, 0.14)",
+  spotlightColor = "rgba(212, 181, 150, 0.14)",
+  glass = false,
 }: SpotlightCardProps) {
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
@@ -133,7 +135,9 @@ export function SpotlightCard({
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`surface-card surface-card-interactive group relative overflow-hidden ${className}`}
+      className={`surface-card surface-card-interactive ${
+        glass ? "surface-card-glass" : ""
+      } group relative overflow-hidden ${className}`}
     >
       <motion.div
         aria-hidden="true"

@@ -48,8 +48,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/[0.08] bg-[#0B0F19]/85 backdrop-blur-xl shadow-lg shadow-black/20"
-          : "border-b border-transparent bg-[#0B0F19]/60 backdrop-blur-md"
+          ? "border-b border-[#D4B596]/20 bg-[#040F21]/90 backdrop-blur-xl shadow-lg shadow-[#040F21]/60"
+          : "border-b border-transparent bg-[#040F21]/70 backdrop-blur-md"
       }`}
     >
       <nav
@@ -58,9 +58,9 @@ export function Navbar() {
       >
         <a
           href="#top"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#E8D1B5] transition-colors duration-300 hover:text-[#F5F0EB]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-gradient-to-br from-[#3B82F6]/20 to-[#6366F1]/20 text-[#3B82F6] transition-colors group-hover:border-[#3B82F6]/40">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4B596]/30 bg-[#0D254C] text-[#D4B596] transition-colors duration-300 group-hover:border-[#C5A059] group-hover:bg-[#C5A059] group-hover:text-[#040F21]">
             <Terminal className="h-4 w-4" />
           </span>
           <span className="font-semibold tracking-tight">{PROFILE.name}</span>
@@ -78,15 +78,17 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-                  isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
+                className={`relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-300 ${
+                  isActive
+                    ? "text-[#E8D1B5]"
+                    : "text-[#C2AE99] hover:text-[#F5F0EB]"
                 }`}
               >
                 {isActive ? (
                   <motion.span
                     layoutId="navbar-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-lg border border-[#3B82F6]/30 bg-[#3B82F6]/12"
+                    className="absolute inset-0 -z-10 rounded-lg border border-[#C5A059]/45 bg-[#0D254C]"
                   />
                 ) : null}
                 {item.label}
@@ -99,7 +101,7 @@ export function Navbar() {
           <a
             href={PROFILE.resumePath}
             download
-            className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-[#3B82F6]/20 transition-all hover:brightness-110 active:scale-[0.98]"
+            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-[#C5A059] bg-[#C5A059] px-3.5 py-2 text-xs font-semibold text-[#040F21] shadow-md shadow-[#040F21]/40 transition-all duration-300 hover:border-[#E8D1B5] hover:bg-[#E8D1B5] hover:text-[#040F21] active:scale-[0.98]"
           >
             <Download className="h-3.5 w-3.5" />
             Download Resume
@@ -110,7 +112,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111827] text-slate-300 transition-colors hover:border-white/20 hover:text-white lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4B596]/25 bg-[#0D254C] text-[#E8D1B5] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21] lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -125,7 +127,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#0B0F19]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-[#D4B596]/20 bg-[#040F21]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
               {NAV_ITEMS.map((item) => {
@@ -138,26 +140,26 @@ export function Navbar() {
                       e.preventDefault();
                       handleNavClick(item.id);
                     }}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-300 ${
                       isActive
-                        ? "border border-[#3B82F6]/30 bg-[#3B82F6]/10 text-white"
-                        : "text-slate-300 hover:bg-white/5 hover:text-white"
+                        ? "border border-[#C5A059]/45 bg-[#0D254C] text-[#E8D1B5]"
+                        : "text-[#C2AE99] hover:bg-[#081B38] hover:text-[#F5F0EB]"
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive ? (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#C5A059]" />
                     ) : null}
                   </a>
                 );
               })}
 
-              <div className="mt-2 pt-2 border-t border-white/[0.08]">
+              <div className="mt-2 border-t border-[#D4B596]/20 pt-2">
                 <a
                   href={PROFILE.resumePath}
                   download
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#3B82F6]/20"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C5A059] px-4 py-2.5 text-sm font-semibold text-[#040F21] shadow-md transition-colors duration-300 hover:bg-[#E8D1B5] hover:text-[#040F21]"
                 >
                   <Download className="h-4 w-4" />
                   Download Resume

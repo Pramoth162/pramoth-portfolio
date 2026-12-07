@@ -31,7 +31,7 @@ const categoryIcons: Record<
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="border-b border-white/[0.06] py-20 sm:py-24">
+    <section id="skills" className="border-b border-[#D4B596]/15 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={sectionHeaderReveal}
@@ -40,13 +40,13 @@ export function SkillsSection() {
           viewport={{ once: true, amount: 0.2 }}
           className="max-w-2xl"
         >
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#3B82F6]">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#D4B596]">
             02 / Technical Skills Matrix
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#E8D1B5] sm:text-4xl">
             Full-stack &amp; systems engineering toolkit.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#C2AE99] sm:text-base">
             Ordered by core software engineering priority—starting with C++ DSA and
             Java OOP, followed by full-stack APIs, databases, AI integration, and
             security best practices.
@@ -70,14 +70,14 @@ export function SkillsSection() {
                 key={category.id}
                 spotlightColor={
                   isCorePriority
-                    ? "rgba(16, 185, 129, 0.16)"
-                    : "rgba(59, 130, 246, 0.14)"
+                    ? "rgba(197, 160, 89, 0.2)"
+                    : "rgba(212, 181, 150, 0.14)"
                 }
                 className={`flex flex-col justify-between rounded-2xl p-6 ${
                   isCorePriority
-                    ? "border-[#10B981]/30"
+                    ? "border-[#C5A059]/50"
                     : isSupporting
-                      ? "bg-[#111827]/75"
+                      ? "bg-[#0D254C]/80"
                       : ""
                 }`}
               >
@@ -86,27 +86,25 @@ export function SkillsSection() {
                     <span
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                         isCorePriority
-                          ? "border-[#10B981]/30 bg-[#10B981]/15 text-[#10B981]"
-                          : isSupporting
-                            ? "border-white/10 bg-slate-800/70 text-slate-300"
-                            : "border-white/10 bg-[#3B82F6]/12 text-[#3B82F6]"
+                          ? "border-[#C5A059]/50 bg-[#081B38] text-[#E8D1B5]"
+                          : "border-[#D4B596]/25 bg-[#081B38] text-[#D4B596]"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
                     </span>
                     <span
                       className={`font-mono text-[11px] font-medium tracking-wider ${
-                        isCorePriority ? "text-[#10B981]" : "text-slate-400"
+                        isCorePriority ? "text-[#E8D1B5]" : "text-[#C2AE99]"
                       }`}
                     >
                       {category.priorityLabel}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-base font-semibold text-white">
+                  <h3 className="mt-5 text-base font-semibold text-[#E8D1B5]">
                     {category.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#C2AE99]">
                     {category.subtitle}
                   </p>
 
@@ -116,10 +114,10 @@ export function SkillsSection() {
                         key={skill}
                         whileHover={{ y: -2, scale: 1.03 }}
                         transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                        className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
+                        className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors duration-300 ${
                           isCorePriority && sIdx === 0
-                            ? "border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]"
-                            : "border-white/[0.08] bg-[#0B0F19]/90 text-slate-200 hover:border-[#3B82F6]/40"
+                            ? "border-[#C5A059]/60 bg-[#081B38] text-[#E8D1B5] hover:bg-[#C5A059] hover:text-[#040F21]"
+                            : "border-[#D4B596]/20 bg-[#081B38]/90 text-[#F5F0EB] hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
                         }`}
                       >
                         {skill}

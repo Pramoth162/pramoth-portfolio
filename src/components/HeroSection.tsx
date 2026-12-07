@@ -36,14 +36,14 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-white/[0.06] py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-b border-[#D4B596]/15 py-16 sm:py-24 lg:py-28"
     >
       {/* Animated architectural radial glow */}
       <motion.div
         aria-hidden="true"
-        animate={{ opacity: [0.55, 0.85, 0.55], scale: [1, 1.04, 1] }}
+        animate={{ opacity: [0.45, 0.78, 0.45], scale: [1, 1.04, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#3B82F6]/20 via-[#6366F1]/12 to-transparent blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#C5A059]/18 via-[#D4B596]/10 to-transparent blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -58,32 +58,32 @@ export function HeroSection() {
             {/* Availability Pill */}
             <motion.div
               variants={staggerItem}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#111827]/90 px-3.5 py-1.5 text-xs font-medium text-slate-200 shadow-sm"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#D4B596]/30 bg-[#0D254C]/90 px-3.5 py-1.5 text-xs font-medium text-[#E8D1B5] shadow-sm"
             >
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C5A059] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C5A059]" />
               </span>
               <span>{PROFILE.availability}</span>
             </motion.div>
 
             <motion.h1
               variants={staggerItem}
-              className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="mt-6 text-4xl font-bold tracking-tight text-[#E8D1B5] sm:text-5xl lg:text-6xl"
             >
               {PROFILE.headline}
             </motion.h1>
 
             <motion.p
               variants={staggerItem}
-              className="mt-3 bg-gradient-to-r from-[#3B82F6] via-[#60A5FA] to-[#6366F1] bg-clip-text text-lg font-semibold text-transparent sm:text-xl"
+              className="mt-3 bg-gradient-to-r from-[#D4B596] via-[#E8D1B5] to-[#C5A059] bg-clip-text text-lg font-semibold text-transparent sm:text-xl"
             >
               {PROFILE.subheadline}
             </motion.p>
 
             <motion.p
               variants={staggerItem}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-[17px]"
+              className="mt-5 max-w-2xl text-base leading-relaxed text-[#F5F0EB]/90 sm:text-[17px]"
             >
               {PROFILE.bio}
             </motion.p>
@@ -97,7 +97,7 @@ export function HeroSection() {
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#3B82F6]/25 transition-all hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#C5A059] bg-[#C5A059] px-5 py-3 text-sm font-semibold text-[#040F21] shadow-lg shadow-[#040F21]/40 transition-colors duration-300 hover:border-[#E8D1B5] hover:bg-[#E8D1B5] hover:text-[#040F21]"
               >
                 Explore Projects
                 <ArrowRight className="h-4 w-4" />
@@ -108,9 +108,9 @@ export function HeroSection() {
                 whileTap={{ scale: 0.98 }}
                 href={PROFILE.resumePath}
                 download
-                className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#111827] px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-[#3B82F6]/40 hover:bg-[#161F33]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#D4B596]/35 bg-[#0D254C] px-5 py-3 text-sm font-semibold text-[#E8D1B5] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
               >
-                <Download className="h-4 w-4 text-[#3B82F6]" />
+                <Download className="h-4 w-4" />
                 Download Resume
               </motion.a>
             </motion.div>
@@ -124,9 +124,9 @@ export function HeroSection() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111827]/80 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-[#3B82F6]/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D4B596]/25 bg-[#0D254C]/85 px-3 py-2 text-xs font-medium text-[#F5F0EB] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
               >
-                <GitHubIcon className="h-4 w-4 text-slate-400" />
+                <GitHubIcon className="h-4 w-4" />
                 GitHub
               </a>
 
@@ -134,29 +134,29 @@ export function HeroSection() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111827]/80 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-[#3B82F6]/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D4B596]/25 bg-[#0D254C]/85 px-3 py-2 text-xs font-medium text-[#F5F0EB] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
               >
-                <LinkedInIcon className="h-4 w-4 text-[#3B82F6]" />
+                <LinkedInIcon className="h-4 w-4" />
                 LinkedIn
               </a>
 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111827]/80 px-3 py-2 font-mono text-xs text-slate-300 transition-all hover:-translate-y-0.5 hover:border-[#10B981]/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D4B596]/25 bg-[#0D254C]/85 px-3 py-2 font-mono text-xs text-[#F5F0EB] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
                 title="Copy email address"
               >
-                <Mail className="h-3.5 w-3.5 text-[#10B981]" />
+                <Mail className="h-3.5 w-3.5" />
                 <span>{PROFILE.email}</span>
-                <Copy className="h-3 w-3 text-slate-500" />
+                <Copy className="h-3 w-3 opacity-75" />
               </button>
 
               {/* // TODO: Add LeetCode/AtCoder profile URL */}
               <a
                 href={PROFILE.competitiveCodingUrl}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111827]/80 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-[#6366F1]/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D4B596]/25 bg-[#0D254C]/85 px-3 py-2 text-xs font-medium text-[#F5F0EB] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
               >
-                <Code2 className="h-4 w-4 text-[#6366F1]" />
+                <Code2 className="h-4 w-4" />
                 LeetCode / AtCoder
               </a>
             </motion.div>
@@ -173,69 +173,71 @@ export function HeroSection() {
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <SpotlightCard className="rounded-2xl p-6 shadow-2xl shadow-black/40">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <SpotlightCard className="rounded-2xl p-6 shadow-2xl shadow-[#040F21]/70">
+                <div className="flex items-center justify-between border-b border-[#D4B596]/20 pb-4">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3B82F6]/15 text-[#3B82F6]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4B596]/25 bg-[#081B38] text-[#D4B596]">
                       <Server className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#C2AE99]">
                         Engineering Profile
                       </p>
-                      <p className="font-mono text-xs text-slate-200">
+                      <p className="font-mono text-xs text-[#E8D1B5]">
                         c++-dsa · java · full-stack · ai
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#10B981]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A059]/40 bg-[#081B38] px-2.5 py-1 font-mono text-[11px] font-medium text-[#E8D1B5]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C5A059]" />
                     Active
                   </span>
                 </div>
 
                 <div className="mt-5 space-y-4">
-                  <div className="rounded-xl border border-white/[0.06] bg-[#0B0F19]/80 p-3.5">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <div className="rounded-xl border border-[#D4B596]/20 bg-[#081B38]/90 p-3.5">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#C2AE99]">
                       Engineering Priority Stack
                     </p>
-                    <p className="mt-1.5 font-mono text-xs leading-relaxed text-slate-200">
-                      <span className="font-semibold text-[#10B981]">1. C++ (DSA)</span>{" "}
-                      → <span className="text-[#60A5FA]">2. Java (OOP)</span> → Python ·
+                    <p className="mt-1.5 font-mono text-xs leading-relaxed text-[#F5F0EB]">
+                      <span className="font-semibold text-[#E8D1B5]">
+                        1. C++ (DSA)
+                      </span>{" "}
+                      → <span className="text-[#D4B596]">2. Java (OOP)</span> → Python ·
                       FastAPI · React · Next.js
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-white/[0.06] bg-[#0B0F19]/80 p-3.5">
+                  <div className="rounded-xl border border-[#D4B596]/20 bg-[#081B38]/90 p-3.5">
                     <div className="flex items-center justify-between">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#C2AE99]">
                         Core Focus Areas
                       </p>
-                      <Sparkles className="h-3.5 w-3.5 text-[#6366F1]" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
                     </div>
-                    <ul className="mt-2 space-y-2 text-xs text-slate-300">
+                    <ul className="mt-2 space-y-2 text-xs text-[#F5F0EB]">
                       <li className="flex items-center justify-between">
                         <span>1st Pref · Algorithmic Rigor</span>
-                        <span className="rounded bg-[#10B981]/10 px-1.5 py-0.5 font-mono text-[#10B981]">
+                        <span className="rounded border border-[#C5A059]/40 bg-[#040F21] px-1.5 py-0.5 font-mono text-[#E8D1B5]">
                           C++ DSA
                         </span>
                       </li>
                       <li className="flex items-center justify-between">
                         <span>2nd Pref · OOP &amp; Core Systems</span>
-                        <span className="rounded bg-[#3B82F6]/10 px-1.5 py-0.5 font-mono text-[#60A5FA]">
+                        <span className="rounded border border-[#D4B596]/25 bg-[#040F21] px-1.5 py-0.5 font-mono text-[#D4B596]">
                           Java
                         </span>
                       </li>
                       <li className="flex items-center justify-between">
                         <span>RESTful APIs &amp; Local AI</span>
-                        <span className="font-mono text-[#6366F1]">
+                        <span className="font-mono text-[#C2AE99]">
                           FastAPI / Ollama
                         </span>
                       </li>
                     </ul>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 font-mono text-xs text-slate-400">
+                  <div className="flex items-center justify-between pt-1 font-mono text-xs text-[#C2AE99]">
                     <span>Location: Coimbatore, IN</span>
                     <span>Class of 2028</span>
                   </div>

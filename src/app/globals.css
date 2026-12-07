@@ -4,11 +4,14 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-bg-primary: #0b0f19;
-  --color-bg-surface: #111827;
-  --color-accent-primary: #3b82f6;
-  --color-accent-indigo: #6366f1;
-  --color-status-emerald: #10b981;
+  --color-sapphire-deep: #040f21;
+  --color-sapphire-mid: #081b38;
+  --color-navy-card: #0d254c;
+  --color-champagne-beige: #d4b596;
+  --color-silk-gold: #e8d1b5;
+  --color-soft-ivory: #f5f0eb;
+  --color-muted-champagne: #c2ae99;
+  --color-royal-gold: #c5a059;
 }
 
 :root {
@@ -21,29 +24,45 @@ html {
 }
 
 body {
-  background-color: #0b0f19;
-  color: #f1f5f9;
+  background: linear-gradient(180deg, #040f21 0%, #081b38 52%, #040f21 100%);
+  background-color: #040f21;
+  color: #f5f0eb;
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Subtle architectural dot/grid backdrop */
+/* Subtle architectural grid with warm champagne hairline */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    linear-gradient(to right, rgba(212, 181, 150, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 181, 150, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Elevated surface card standard */
+/* Dark Navy card surface with subtle 1px Champagne border */
 .surface-card {
-  background-color: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  background-color: #0d254c;
+  border: 1px solid rgba(212, 181, 150, 0.22);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Subtle glassmorphism for project cards */
+.surface-card-glass {
+  background-color: rgba(13, 37, 76, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 181, 150, 0.26);
+  box-shadow: 0 24px 48px -24px rgba(4, 15, 33, 0.85);
 }
 
 .surface-card-interactive:hover {
-  border-color: rgba(59, 130, 246, 0.35);
-  box-shadow: 0 20px 45px -20px rgba(59, 130, 246, 0.22);
+  border-color: rgba(197, 160, 89, 0.55);
+  box-shadow: 0 22px 46px -18px rgba(197, 160, 89, 0.22);
 }
 
 /* Animated gradient sheen for accent borders & highlights */
@@ -62,20 +81,21 @@ body {
   animation: pulse-glow 7s ease-in-out infinite;
 }
 
-/* Custom sleek scrollbar */
+/* Custom sleek sapphire & champagne scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #040f21;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2937;
+  background: #0d254c;
+  border: 1px solid rgba(212, 181, 150, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background: #c5a059;
 }

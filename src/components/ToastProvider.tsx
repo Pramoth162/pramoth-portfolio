@@ -54,19 +54,19 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-white/10 bg-[#111827]/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-md"
+              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[#D4B596]/30 bg-[#0D254C]/95 p-4 shadow-2xl shadow-[#040F21]/80 backdrop-blur-xl transition-colors duration-300"
             >
               <div className="mt-0.5 shrink-0">
                 {toast.variant === "success" ? (
-                  <CheckCircle2 className="h-5 w-5 text-[#10B981]" />
+                  <CheckCircle2 className="h-5 w-5 text-[#C5A059]" />
                 ) : (
-                  <Info className="h-5 w-5 text-[#3B82F6]" />
+                  <Info className="h-5 w-5 text-[#D4B596]" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-white">{toast.title}</p>
+                <p className="text-sm font-semibold text-[#F5F0EB]">{toast.title}</p>
                 {toast.description ? (
-                  <p className="mt-0.5 font-mono text-xs text-slate-400 break-all">
+                  <p className="mt-0.5 font-mono text-xs text-[#C2AE99] break-all">
                     {toast.description}
                   </p>
                 ) : null}
@@ -75,7 +75,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => dismissToast(toast.id)}
                 aria-label="Dismiss notification"
-                className="rounded-md p-1 text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-md p-1 text-[#C2AE99] transition-colors duration-300 hover:bg-[#C5A059] hover:text-[#040F21]"
               >
                 <X className="h-4 w-4" />
               </button>

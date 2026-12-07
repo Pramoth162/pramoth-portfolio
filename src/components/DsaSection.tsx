@@ -96,7 +96,7 @@ export function DsaSection() {
   return (
     <section
       id="engineering-dsa"
-      className="border-b border-white/[0.06] py-20 sm:py-24"
+      className="border-b border-[#D4B596]/15 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -109,25 +109,25 @@ export function DsaSection() {
           {/* Animated accent glows */}
           <motion.div
             aria-hidden="true"
-            animate={{ opacity: [0.4, 0.75, 0.4], scale: [1, 1.08, 1] }}
+            animate={{ opacity: [0.35, 0.7, 0.35], scale: [1, 1.08, 1] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#10B981]/12 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C5A059]/12 blur-3xl"
           />
           <motion.div
             aria-hidden="true"
             animate={{ opacity: [0.3, 0.6, 0.3], scale: [1.05, 0.96, 1.05] }}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#3B82F6]/12 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#081B38] blur-3xl"
           />
 
           <div className="relative">
             {/* Header + Interactive Priority Switcher */}
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#10B981]">
+                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#D4B596]">
                   04 / Engineering &amp; DSA · C++ First, Java Second
                 </span>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#E8D1B5] sm:text-4xl">
                   Software Engineering Priority: C++ DSA → Java
                 </h2>
               </div>
@@ -136,11 +136,10 @@ export function DsaSection() {
               <div
                 role="tablist"
                 aria-label="Engineering language priority"
-                className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#0B0F19]/90 p-1"
+                className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-xl border border-[#D4B596]/25 bg-[#040F21]/90 p-1"
               >
                 {(["cpp-dsa", "java-oop"] as EngineeringTrack[]).map((trackKey) => {
                   const isActive = activeTrack === trackKey;
-                  const isFirst = trackKey === "cpp-dsa";
                   return (
                     <button
                       key={trackKey}
@@ -148,10 +147,10 @@ export function DsaSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTrack(trackKey)}
-                      className={`relative whitespace-nowrap rounded-lg px-3.5 py-2 font-mono text-xs font-semibold transition-colors ${
+                      className={`relative whitespace-nowrap rounded-lg px-3.5 py-2 font-mono text-xs font-semibold transition-colors duration-300 ${
                         isActive
-                          ? "text-white"
-                          : "text-slate-400 hover:text-slate-200"
+                          ? "text-[#040F21]"
+                          : "text-[#C2AE99] hover:text-[#E8D1B5]"
                       }`}
                     >
                       {isActive ? (
@@ -162,11 +161,7 @@ export function DsaSection() {
                             stiffness: 380,
                             damping: 30,
                           }}
-                          className={`absolute inset-0 rounded-lg ${
-                            isFirst
-                              ? "bg-gradient-to-r from-[#10B981] to-[#3B82F6] shadow-md shadow-[#10B981]/25"
-                              : "bg-gradient-to-r from-[#3B82F6] to-[#6366F1] shadow-md shadow-[#3B82F6]/25"
-                          }`}
+                          className="absolute inset-0 rounded-lg bg-[#C5A059] shadow-md shadow-[#040F21]/50"
                         />
                       ) : null}
                       <span className="relative z-10">
@@ -189,16 +184,16 @@ export function DsaSection() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.25, ease: EASE_EXECUTIVE }}
                   >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0B0F19] px-3 py-1 font-mono text-[11px] font-semibold text-[#10B981]">
-                      <Layers className="h-3.5 w-3.5" />
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#081B38] px-3 py-1 font-mono text-[11px] font-semibold text-[#E8D1B5]">
+                      <Layers className="h-3.5 w-3.5 text-[#C5A059]" />
                       {current.priorityBadge}
                     </div>
 
-                    <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">
+                    <h3 className="mt-3 text-xl font-bold text-[#E8D1B5] sm:text-2xl">
                       {current.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-[#F5F0EB]/90 sm:text-base">
                       {current.summary}
                     </p>
 
@@ -206,9 +201,9 @@ export function DsaSection() {
                       {current.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm text-slate-300"
+                          className="flex items-start gap-2.5 text-sm text-[#F5F0EB]/90"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -218,8 +213,8 @@ export function DsaSection() {
 
                 <div className="mt-7 space-y-5">
                   <div>
-                    <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      <Braces className="h-3.5 w-3.5 text-[#10B981]" />
+                    <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#C2AE99]">
+                      <Braces className="h-3.5 w-3.5 text-[#D4B596]" />
                       Core Data Structures (C++ DSA)
                     </p>
                     <div className="mt-2.5 flex flex-wrap gap-2">
@@ -232,7 +227,7 @@ export function DsaSection() {
                             stiffness: 400,
                             damping: 20,
                           }}
-                          className="rounded-lg border border-white/[0.08] bg-[#0B0F19] px-3 py-1.5 font-mono text-xs text-slate-200 hover:border-[#10B981]/40"
+                          className="rounded-lg border border-[#D4B596]/25 bg-[#081B38] px-3 py-1.5 font-mono text-xs text-[#F5F0EB] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
                         >
                           {topic}
                         </motion.span>
@@ -241,8 +236,8 @@ export function DsaSection() {
                   </div>
 
                   <div>
-                    <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      <Binary className="h-3.5 w-3.5 text-[#6366F1]" />
+                    <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#C2AE99]">
+                      <Binary className="h-3.5 w-3.5 text-[#C5A059]" />
                       Algorithmic Paradigms
                     </p>
                     <div className="mt-2.5 flex flex-wrap gap-2">
@@ -255,7 +250,7 @@ export function DsaSection() {
                             stiffness: 400,
                             damping: 20,
                           }}
-                          className="rounded-lg border border-[#6366F1]/25 bg-[#6366F1]/10 px-3 py-1.5 font-mono text-xs text-indigo-200 hover:border-[#6366F1]/50"
+                          className="rounded-lg border border-[#C5A059]/35 bg-[#040F21]/85 px-3 py-1.5 font-mono text-xs text-[#E8D1B5] transition-colors duration-300 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#040F21]"
                         >
                           {paradigm}
                         </motion.span>
@@ -270,13 +265,13 @@ export function DsaSection() {
                     whileHover={{ scale: 1.02, y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     href={PROFILE.competitiveCodingUrl}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/12 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#3B82F6]/20"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#C5A059] bg-[#081B38] px-4 py-2.5 text-xs font-semibold text-[#E8D1B5] transition-colors duration-300 hover:bg-[#C5A059] hover:text-[#040F21]"
                   >
-                    <Code2 className="h-4 w-4 text-[#3B82F6]" />
+                    <Code2 className="h-4 w-4" />
                     View LeetCode / AtCoder Profile
-                    <ArrowUpRight className="h-3.5 w-3.5 text-slate-300" />
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </motion.a>
-                  <span className="font-mono text-xs text-slate-400">
+                  <span className="font-mono text-xs text-[#C2AE99]">
                     1st: C++17 / STL · 2nd: Java OOP
                   </span>
                 </div>
@@ -291,33 +286,21 @@ export function DsaSection() {
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     exit={{ opacity: 0, x: -14, scale: 0.98 }}
                     transition={{ duration: 0.28, ease: EASE_EXECUTIVE }}
-                    className="rounded-2xl border border-white/[0.1] bg-[#0B0F19] p-5 shadow-2xl shadow-black/50"
+                    className="rounded-2xl border border-[#D4B596]/25 bg-[#040F21] p-5 shadow-2xl shadow-[#040F21]/80"
                   >
-                    <div className="flex items-center justify-between border-b border-white/[0.07] pb-3">
+                    <div className="flex items-center justify-between border-b border-[#D4B596]/20 pb-3">
                       <div className="flex items-center gap-2">
-                        <Cpu
-                          className={`h-4 w-4 ${
-                            activeTrack === "cpp-dsa"
-                              ? "text-[#10B981]"
-                              : "text-[#3B82F6]"
-                          }`}
-                        />
-                        <span className="font-mono text-xs font-semibold text-slate-200">
+                        <Cpu className="h-4 w-4 text-[#C5A059]" />
+                        <span className="font-mono text-xs font-semibold text-[#E8D1B5]">
                           {current.filename}
                         </span>
                       </div>
-                      <span
-                        className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-medium ${
-                          activeTrack === "cpp-dsa"
-                            ? "bg-[#10B981]/10 text-[#10B981]"
-                            : "bg-[#3B82F6]/10 text-[#60A5FA]"
-                        }`}
-                      >
+                      <span className="rounded-md border border-[#C5A059]/35 bg-[#081B38] px-2 py-0.5 font-mono text-[11px] font-medium text-[#E8D1B5]">
                         {current.complexityBadge}
                       </span>
                     </div>
 
-                    <pre className="mt-4 overflow-x-auto font-mono text-xs leading-6 text-slate-300">
+                    <pre className="mt-4 overflow-x-auto font-mono text-xs leading-6 text-[#F5F0EB]/90">
                       <code>{current.codeSnippet}</code>
                     </pre>
                   </motion.div>
